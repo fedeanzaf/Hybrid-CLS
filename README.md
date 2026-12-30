@@ -18,7 +18,7 @@ Current engineering work studies:
 
 ## Implementation and reproducibility
 
-This repository is being prepared as a **standalone public research package**. The first public commit publishes its research scope and disclosure; the original experimental implementation and test artifacts have **not** been imported yet, pending provenance review, dependency/license assessment and removal of local configuration and sensitive data.
+This repository currently provides a **standalone, standard-library Python educational example and tests** illustrating bounded episodic memory and explicit consolidation; see [reproducibility and limitations](docs/RESEARCH_STATUS.md). **This is not the neural Hybrid CLS implementation.** The original experimental C++ implementation and test artifacts have **not** been imported yet, pending provenance review, dependency/license assessment and removal of local configuration and sensitive data.
 
 The implementation is currently explored against a separately maintained PolyStrata-based experimental runtime. **This repository is not an official PolyStrata release, fork, or endorsement.** No model weights, GGUF files, private project documents, credentials, or proprietary evaluation data are included.
 
@@ -29,6 +29,17 @@ The implementation is currently explored against a separately maintained PolyStr
 3. What controlled evaluations can distinguish calibration on observed examples from generalization to unseen examples?
 4. What isolation boundaries are necessary for multi-session or batched inference?
 
+## Run the public example
+
+Python 3.10+; no third-party packages required:
+
+```bash
+python -m unittest discover -s tests -v
+python -m examples.episodic_memory
+```
+
+The example does not train a neural network and does not substantiate experimental performance claims.
+
 ## Planned public artifacts
 
 - Independently distributable implementation modules and integration guidance.
@@ -38,7 +49,7 @@ The implementation is currently explored against a separately maintained PolyStr
 
 ## Contributions and licensing
 
-Source-code licensing has **not yet been finalized**. The primary experimental runtime incorporates work from PolyStrata and other upstream components; their respective copyright notices and licenses must be honored. This initial documentation-only publication does **not** grant an additional license for unpublished source code.
+The educational code and documentation **published in this repository** are available under the [MIT License](LICENSE). The separate experimental runtime incorporates work from PolyStrata and other upstream components; their respective copyright notices and licenses must be honored. No license is granted here for experimental source code **not published in this repository**.
 
 Contributions and technical discussion are welcome after the initial code and licensing review. Please avoid reporting unverified results as demonstrated capabilities.
 
